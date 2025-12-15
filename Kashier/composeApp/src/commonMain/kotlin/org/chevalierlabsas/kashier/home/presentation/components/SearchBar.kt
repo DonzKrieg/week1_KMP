@@ -10,7 +10,7 @@ import kashier.composeapp.generated.resources.searchbar_hint
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun Searchbar(
+fun SearchBar(
     modifier: Modifier = Modifier,
 ) {
     OutlinedTextField(
