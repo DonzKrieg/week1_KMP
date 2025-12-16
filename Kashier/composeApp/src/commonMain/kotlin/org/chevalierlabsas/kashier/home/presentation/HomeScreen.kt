@@ -156,7 +156,7 @@ fun HomeScreen() {
                     }
                 )
             }
-            items(DummyDataSource().getData()) { item ->
+            items(filteredItems) { item ->
                 AnimatedVisibility(
                     visible = showAllItem,
                     enter = fadeIn(),
