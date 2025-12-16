@@ -22,15 +22,14 @@ import androidx.compose.ui.unit.dp
 fun SectionDivider(
     modifier: Modifier = Modifier,
     text: String,
-    isExpanded: Boolean = true, // Status apakah sedang terbuka/tutup
-    onToggle: () -> Unit
+    isExpanded: Boolean,
+    onToggle: (visibility: Boolean) -> Unit
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        // Teks Judul (Misal: "Semua barang")
         Text(
             text = text,
             style = MaterialTheme.typography.titleSmall,
@@ -38,16 +37,13 @@ fun SectionDivider(
             color = MaterialTheme.colorScheme.onSurface
         )
 
-        // Garis Divider (Mengisi sisa ruang kosong)
         HorizontalDivider(
             modifier = Modifier.weight(1f),
             color = MaterialTheme.colorScheme.onSurface
         )
 
-        // Tombol Dropdown (Arrow)
-        IconButton(onClick = onToggle) {
+        IconButton(onClick = {onToggle(!isExpanded) }) {
             Icon(
-                // Ikon berubah tergantung status expanded
                 imageVector = if (isExpanded) Icons.Default.ArrowDropDown else Icons.Default.ArrowDropUp,
                 contentDescription = "Toggle Section",
                 tint = MaterialTheme.colorScheme.onSurface
